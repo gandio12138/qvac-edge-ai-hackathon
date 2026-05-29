@@ -1,0 +1,15 @@
+node_modules/
+.DS_Store
+.env
+.env.*
+
+# Generated local evidence. Commit selected sanitized samples only when useful.
+logs/*.ndjson
+logs/*.json
+!logs/.gitkeep
+
+# QVAC/model caches can be large and machine-specific.
+.qvac/
+models/
+cache/
+

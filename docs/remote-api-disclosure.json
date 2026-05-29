@@ -1,0 +1,27 @@
+{
+  "schema": "remote-api-disclosure/v0",
+  "aiInferenceApis": [],
+  "nonAiRemoteCalls": [
+    {
+      "service": "npm registry",
+      "purpose": "Install project dependencies",
+      "trigger": "npm install",
+      "containsUserData": false
+    },
+    {
+      "service": "QVAC model registry",
+      "purpose": "Download QVAC model artifacts on first run when absent from local cache",
+      "trigger": "npm run quickstart, npm run quickstart:qwen, npm run rag",
+      "containsUserData": false,
+      "models": [
+        "LLAMA_3_2_1B_INST_Q4_0",
+        "QWEN3_600M_INST_Q4",
+        "GTE_LARGE_FP16"
+      ]
+    }
+  ],
+  "notes": [
+    "All text generation, embeddings, and RAG calls in this repository use @qvac/sdk local inference.",
+    "After dependencies and model artifacts are cached locally, the demo scripts do not require cloud AI APIs."
+  ]
+}

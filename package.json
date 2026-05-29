@@ -1,0 +1,32 @@
+{
+  "name": "qvac-edge-ai-hackathon",
+  "version": "1.0.0",
+  "description": "QVAC edge AI hackathon experiments: quickstart, RAG demo, and local inference audit logs.",
+  "type": "module",
+  "scripts": {
+    "quickstart": "node src/quickstart.js",
+    "quickstart:qwen": "QVAC_QUICKSTART_MODEL=qwen3-600m node src/quickstart.js",
+    "rag": "node src/rag-demo.js",
+    "bench": "npm run quickstart:qwen && npm run rag",
+    "check": "node --check src/quickstart.js && node --check src/rag-demo.js && node --check src/lib/audit.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gandio12138/qvac-edge-ai-hackathon.git"
+  },
+  "keywords": [
+    "qvac",
+    "edge-ai",
+    "rag",
+    "hackathon"
+  ],
+  "author": "victor",
+  "license": "Apache-2.0",
+  "bugs": {
+    "url": "https://github.com/gandio12138/qvac-edge-ai-hackathon/issues"
+  },
+  "homepage": "https://github.com/gandio12138/qvac-edge-ai-hackathon#readme",
+  "dependencies": {
+    "@qvac/sdk": "^0.11.0"
+  }
+}
